@@ -283,6 +283,13 @@
         max-width: none;
       }
 
+      .teaser-stack img.teaser-box,
+      .teaser-stack video.teaser-box {
+        display: block;
+        height: auto;
+        aspect-ratio: auto;
+      }
+
       .publication-title {
         font-weight: 600;
         font-size: 1.05rem;
@@ -671,6 +678,63 @@
 
             <article class="publication">
               <div class="teaser-stack">
+                <a href="images/publication_preview/artlang-4d-framework.webp" target="_blank" rel="noreferrer">
+                  <img class="teaser-box" src="images/publication_preview/artlang-4d-framework.webp" width="2600" height="1217" loading="lazy" alt="ArtLang-4D framework showing how part geometry, joint motion, and language features share an articulation coordinate">
+                </a>
+                <video class="teaser-box" src="images/publication_preview/artlang-4d-demo.mp4" aria-label="ArtLang-4D demo of language commands moving cabinet doors and drawers" autoplay loop muted playsinline controls preload="metadata"></video>
+              </div>
+              <div>
+                <div class="publication-title">ArtLang-4D: Articulation-Aware Dynamic Language Fields from Monocular Videos</div>
+                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</div>
+                <div class="publication-description">ArtLang-4D learns how an object's parts move from a monocular RGB-D video. It ties each part's language features to its joint position, so a command can select a particular drawer and move it to the requested state.</div>
+                <div class="publication-note">
+                  <span class="venue-tag">arXiv 2026</span>
+                  <a href="https://arxiv.org/pdf/2611.33511" target="_blank" rel="noreferrer">PDF</a>
+                  <a href="https://sylviayuan-sy.github.io/ArtLang-4D-page/" target="_blank" rel="noreferrer">Project Page</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="publication">
+              <div class="teaser-stack">
+                <a href="images/publication_preview/artkit-framework.webp" target="_blank" rel="noreferrer">
+                  <img class="teaser-box" src="images/publication_preview/artkit-framework.webp" width="2600" height="1031" loading="lazy" alt="ArtKit framework showing how motion tracks refine generated parts and how depth observations guide joint fitting">
+                </a>
+                <video class="teaser-box" src="images/publication_preview/artkit-demo.mp4" aria-label="ArtKit reconstruction of a D'Claw robotic gripper opening and closing" autoplay loop muted playsinline controls preload="metadata"></video>
+              </div>
+              <div>
+                <div class="publication-title">ArtKit: Motion-Driven Re-Segmentation and Link Re-Generation for Articulated Objects from RGB-D Video</div>
+                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Vivian Yu, Ravi Ramamoorthi, Xinrui Cui†</div>
+                <div class="publication-description">ArtKit reconstructs complete moving parts from a single RGB-D video, including surfaces the camera never sees. It uses tracked motion to split or merge generated parts, fits their joints against observed depth, and regenerates each link to improve its shape.</div>
+                <div class="publication-note">
+                  <span class="venue-tag">arXiv 2026</span>
+                  <a href="https://arxiv.org/pdf/2611.33403" target="_blank" rel="noreferrer">PDF</a>
+                  <a href="https://sylviayuan-sy.github.io/ArtKit-page/" target="_blank" rel="noreferrer">Project Page</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="publication">
+              <div class="teaser-stack">
+                <a href="images/publication_preview/arttet-framework.webp" target="_blank" rel="noreferrer">
+                  <img class="teaser-box" src="images/publication_preview/arttet-framework.webp" width="2400" height="780" loading="lazy" alt="ArtTet framework showing joint inference, tetrahedral partitioning, and watertight mesh extraction for each part">
+                </a>
+                <video class="teaser-box" src="images/publication_preview/arttet-demo.mp4" aria-label="Orbit around an ArtTet cabinet reconstruction showing its moving parts" autoplay loop muted playsinline controls preload="metadata"></video>
+              </div>
+              <div>
+                <div class="publication-title">ArtTet: Watertight Part Meshes of Articulated Objects from Rigid-Body Rules and Partitioned Marching Tetrahedra</div>
+                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</div>
+                <div class="publication-description">ArtTet uses multi-view RGB-D observations of an object in two positions to infer its rigid parts and joints. It partitions a tetrahedral grid by part, then extracts a closed mesh in each region so neighboring parts can move without sharing geometry.</div>
+                <div class="publication-note">
+                  <span class="venue-tag">arXiv 2026</span>
+                  <a href="https://arxiv.org/pdf/2611.33382" target="_blank" rel="noreferrer">PDF</a>
+                  <a href="https://sylviayuan-sy.github.io/ArtTet-page/" target="_blank" rel="noreferrer">Project Page</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="publication">
+              <div class="teaser-stack">
                 <div class="teaser-box"><img src="images/publication_preview/teaser-physconvex.png" alt="PhysConvex teaser"></div>
                 <div class="teaser-box"><video src="images/publication_preview/new_forces_falling.mp4" autoplay loop muted playsinline></video></div>
               </div>
@@ -705,17 +769,19 @@
 
             <article class="publication">
               <div class="teaser-stack">
-                <div class="teaser-box"><img src="images/publication_preview/teaser-artmesh.png" alt="ArtMesh teaser"></div>
-                <div class="teaser-box"><video src="images/publication_preview/ArtMesh.mp4" autoplay loop muted playsinline></video></div>
+                <a href="images/publication_preview/artmesh-framework.webp" target="_blank" rel="noreferrer">
+                  <img class="teaser-box" src="images/publication_preview/artmesh-framework.webp" width="2600" height="899" loading="lazy" alt="ArtMesh framework showing part-aware remeshing and motion constraints on mesh vertices and image pixels">
+                </a>
+                <video class="teaser-box" src="images/publication_preview/artmesh-demo.mp4" aria-label="ArtMesh demo showing reconstructed triangle meshes with articulated parts" autoplay loop muted playsinline controls preload="metadata"></video>
               </div>
               <div>
                 <div class="publication-title">ArtMesh: Part-Aware Articulated Mesh Fields with Motion-Consistent Dynamics</div>
-                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui</div>
+                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</div>
                 <div class="publication-description">We present ArtMesh that improves articulated 3D object reconstruction by using a mesh-based rendering backbone instead of point-based Gaussian Splatting. By leveraging part-aware remeshing and motion consistency constraints, it achieves superior geometric reconstruction and joint estimation, especially on complex objects with many moving parts.</div>
                 <div class="publication-note">
                   <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2605.16582v1" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://artmesh2026.github.io/artmesh-site/" target="_blank" rel="noreferrer">Project Page</a>
+                  <a href="https://arxiv.org/pdf/2605.16582" target="_blank" rel="noreferrer">PDF</a>
+                  <a href="https://sylviayuan-sy.github.io/ArtMesh-page/" target="_blank" rel="noreferrer">Project Page</a>
                   <a href="https://huggingface.co/datasets/ArtMesh2026/Articulate100" target="_blank" rel="noreferrer">Dataset</a>
                 </div>
               </div>
