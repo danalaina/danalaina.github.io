@@ -10,496 +10,165 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
       :root {
-        --bg: #fdfdfd;          /* Softened off-white to reduce eye fatigue */
-        --text: #1e2229;        /* Sophisticated dark charcoal instead of harsh pure black */
-        --muted: #5c6470;       /* Mid-tone grey for metadata and secondary info */
-        --line: #e2e8f0;        /* Subtle slate border line */
-        --link: #0f52ba;        /* Rich, classic academic Sapphire Blue */
-        --link-hover: #0a3a85;
-        --max-width: 1020px;    /* Slightly widened for a roomier, premium aesthetic */
+        --ink: #212128;
+        --muted: #53555f;
+        --accent: #174b86;
+        --link: #174775;
+        --line: #dedde0;
+        --page: 64rem;
       }
 
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
+      * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        color: var(--text);
-        background: var(--bg);
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
+        color: var(--ink);
+        background: white;
+        font: 0.97rem/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+      :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+      .page, .nav { width: min(calc(100% - 3rem), var(--page)); margin-inline: auto; }
 
-      a {
-        color: var(--link);
-        text-decoration: none;
-        transition: color 0.15s ease, text-decoration 0.15s ease;
+      header { background: var(--accent); }
+      .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; padding-block: 0.45rem; }
+      .nav a { color: #fff; padding: 0.3rem 0.95rem; font-size: 0.95rem; }
+      .nav a + a { border-left: 1px solid #ffffff54; }
+      .nav a:last-child { padding-right: 0; }
+
+      main { padding-bottom: 3rem; }
+      section { scroll-margin-top: 1rem; }
+      h1, h2, h3, p { margin: 0; }
+      h1, h2 { color: var(--accent); }
+      h1 { font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -0.045em; }
+      h2 {
+        width: fit-content;
+        margin-bottom: 1rem;
+        padding-bottom: 0.24rem;
+        border-bottom: 2px solid var(--accent);
+        font-size: 1.45rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
       }
-
-      a:hover {
-        color: var(--link-hover);
-        text-decoration: underline;
-      }
-
-      a:focus-visible {
-        outline: 2px solid var(--link);
-        outline-offset: 2px;
-      }
-
-      .page {
-        width: min(var(--max-width), calc(100vw - 3rem));
-        margin: 0 auto;
-      }
-
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background: rgba(253, 253, 253, 0.96);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav {
-        width: min(var(--max-width), calc(100vw - 3rem));
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        min-height: 64px;
-      }
-
-      .brand {
-        color: var(--text);
-        font-size: 1.15rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-      }
-
-      .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        font-size: 0.95rem;
-        font-weight: 500;
-      }
-
-      .nav-links a {
-        color: var(--muted);
-      }
-
-      .nav-links a:hover,
-      .nav-links a.active {
-        color: var(--text);
-        text-decoration: none;
-      }
-
-      .nav-links a.active {
-        border-bottom: 2px solid var(--link);
-        padding-bottom: 2px;
-      }
-
-      main {
-        padding: 2.5rem 0 4rem;
-      }
-
       .intro {
         display: grid;
-        gap: 2.5rem;
-        align-items: start;
+        grid-template-columns: 13rem minmax(0, 1fr);
+        grid-template-areas: "portrait identity" "portrait bio";
+        gap: 0.95rem 2.5rem;
+        align-content: center;
+        padding-block: 2.5rem 1.75rem;
       }
+      .portrait { grid-area: portrait; align-self: center; width: 100%; height: auto; border-radius: 8px; }
+      .identity { grid-area: identity; align-self: end; }
+      .position { margin-top: 0.45rem; color: var(--muted); }
+      .profile-links, .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0; }
+      .profile-links { margin-top: 0.65rem; }
+      .profile-links a, .paper-links a { font-weight: 500; line-height: 1.15; }
+      .profile-links a + a, .paper-links a + a {
+        margin-left: 0.65rem;
+        padding-left: 0.65rem;
+        border-left: 1px solid #b7bdc5;
+      }
+      .bio { grid-area: bio; }
+      .recruitment {
+        border-left: 3px solid var(--accent);
+        padding: 0.75rem 1rem;
+        background: #f2f7fc;
+        font-size: 0.92rem;
+      }
+      .recruitment h2 { margin: 0 0 0.2rem; padding: 0; border: 0; font-size: 1rem; }
 
-      .profile {
-        display: grid;
-        gap: 1.25rem;
-      }
-
-      .avatar {
-        width: 220px;
-        height: 220px;
-        border-radius: 12px;
-        background: #f1f5f9;
-        border: 1px solid var(--line);
-        overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-      }
-      
-      .avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      h1 {
-        margin: 0 0 0.5rem 0;
-        font-size: 2.2rem;
-        line-height: 1.15;
-        letter-spacing: -0.03em;
-        font-weight: 700;
-      }
-
-      .title-lines {
-        color: var(--muted);
-        font-weight: 500;
-      }
-
-      .link-line {
-        color: #cbd5e1;
-        font-size: 0.95rem;
-      }
-
-      .link-line a {
-        font-weight: 500;
-      }
-
-      .topics {
-        margin: 0;
-        padding-left: 1.15rem;
-      }
-
-      .topics li,
-      .simple-list li {
-        margin: 0.4rem 0;
-      }
-
-      /* Academic Lora font styles for high-end bio layout */
-      .content p {
-        font-family: 'Lora', Georgia, serif;
-        font-size: 1.05rem;
-        margin: 0 0 1.25rem;
-        color: #2d3139;
-      }
-
-      section {
-        padding-top: 2.5rem;
-      }
-
-      h2 {
-        margin: 0 0 1.2rem;
-        font-size: 1.4rem;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        border-bottom: 1px solid var(--line);
-        padding-bottom: 0.5rem;
-      }
-
-      .simple-list {
-        margin: 0;
-        padding-left: 1.2rem;
-      }
-
+      .section { margin-top: 2.1rem; }
       .vision-list {
-        margin: 0;
-        padding-left: 1.2rem;
-        font-family: 'Lora', Georgia, serif;
-        font-size: 1.05rem;
-        color: #2d3139;
-      }
-
-      .vision-list li {
-        margin-bottom: 1rem;
-      }
-
-      /* Prominent Ph.D. Recruitment Alert Banner Styling */
-      .callout-recruitment {
-        padding: 1.25rem 1.5rem;
-        border-left: 4px solid var(--link);
-        background: #f0f6ff;
-        border-radius: 0 12px 12px 0;
-        margin: 2rem 0;
-        box-shadow: 0 2px 8px rgba(15, 82, 186, 0.04);
-      }
-      
-      .callout-recruitment h4 {
-        margin: 0 0 0.4rem 0;
-        font-family: 'Inter', sans-serif;
-        font-size: 1.05rem;
-        color: var(--link);
-        font-weight: 600;
-      }
-      
-      .callout-recruitment p {
-        margin: 0;
-        font-size: 0.98rem;
-        font-family: 'Inter', sans-serif;
-        color: #334155;
-      }
-
-      .publication-list {
+        margin: 1rem 0 0;
         display: grid;
-        gap: 1.5rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem 2.5rem;
       }
+      .vision-list dt { font-weight: 600; }
+      .vision-list dd { margin: 0.15rem 0 0; font-size: 0.91rem; color: var(--muted); }
 
+      .pub-note-line { font-size: 0.85rem; color: var(--muted); }
       .publication {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.2rem;
-        padding-bottom: 1.5rem;
-        border-bottom: 1px solid #f1f5f9;
-      }
-
-      .publication:last-child {
-        border-bottom: 0;
-      }
-
-      .teaser-box {
-        width: 100%;
-        max-width: 240px;
-        aspect-ratio: 16 / 10;
-        border: 1px solid var(--line);
-        background: #f8fafc;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-      }
-      
-      .teaser-box img,
-      .teaser-box video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .teaser-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        width: 100%;
-        max-width: 240px;
-      }
-
-      .teaser-stack .teaser-box {
-        max-width: none;
-      }
-
-      .teaser-stack img.teaser-box,
-      .teaser-stack video.teaser-box {
-        display: block;
-        height: auto;
-        aspect-ratio: auto;
-      }
-
-      .publication-title {
-        font-weight: 600;
-        font-size: 1.05rem;
-        line-height: 1.4;
-        margin-bottom: 0.25rem;
-      }
-
-      .publication-meta {
-        font-size: 0.92rem;
-        color: #475569;
-        margin-bottom: 0.6rem;
-      }
-
-      .publication-description {
-        font-size: 0.92rem;
-        color: #475569;
-        margin-bottom: 0.6rem;
-      }
-
-      /* Premium Pill Tags for Publication Items */
-      .publication-note {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
+        grid-template-columns: 15.5rem minmax(0, 1fr);
         align-items: center;
-        font-size: 0.85rem;
-        margin-top: 0.5rem;
-      }
-
-      .publication-note a, .publication-note span.venue-tag {
-        display: inline-block;
-        padding: 0.2rem 0.65rem;
-        border-radius: 6px;
-        font-weight: 500;
-      }
-
-      .publication-note a {
-        background: #f1f5f9;
-        color: #475569;
-        border: 1px solid #e2e8f0;
-      }
-
-      .publication-note a:hover {
-        background: var(--link);
-        color: #ffffff;
-        border-color: var(--link);
-        text-decoration: none;
-      }
-
-      .publication-note span.venue-tag {
-        background: #f0f6ff;
-        color: var(--link);
-        border: 1px solid #dbeafe;
-      }
-      
-      .publication-note span.oral-tag {
-        background: #fef2f2;
-        color: #dc2626;
-        border: 1px solid #fee2e2;
-        font-weight: 600;
-      }
-
-      .pub-heading {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 0.75rem;
+        gap: 1.8rem;
+        padding-block: 1.35rem;
         border-bottom: 1px solid var(--line);
-        padding-bottom: 0.5rem;
-        margin-bottom: 1.5rem;
       }
-
-      .pub-switcher {
-        font-size: 0.9rem;
-        color: var(--muted);
-        font-weight: 500;
-        margin-bottom: 0.15rem;
+      .publication:last-child { border: 0; }
+      .preview { display: grid; place-items: center; min-width: 0; }
+      .preview img, .preview video {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 12rem;
+        object-fit: contain;
       }
+      .publication-title { font-size: 1.04rem; line-height: 1.35; letter-spacing: -0.012em; }
+      .publication-title a { color: var(--ink); }
+      .publication-meta, .publication-description { font-size: 0.9rem; color: var(--muted); }
+      .publication-meta { margin-top: 0.3rem; }
+      .publication-meta strong { color: var(--ink); }
+      .venue { margin-top: 0.22rem; font-size: 0.89rem; font-style: italic; }
+      .oral-tag { color: var(--accent); font-style: normal; font-weight: 600; }
+      .publication-description { margin-top: 0.35rem; }
+      .paper-links { margin-top: 0.55rem; font-size: 0.87rem; }
+      .awards-list { padding-left: 1.2rem; margin: 0; }
+      .awards-list li { padding-block: 0.12rem; }
+      .awards-list li::marker { color: var(--accent); }
 
-      .pub-switcher button {
-        appearance: none;
-        border: 0;
-        padding: 0 0.25rem;
-        background: transparent;
-        color: var(--link);
-        cursor: pointer;
-        font: inherit;
-        font-weight: 500;
-        transition: color 0.1s ease;
-      }
-
-      .pub-switcher button:hover {
-        text-decoration: underline;
-      }
-
-      .pub-switcher button.active {
-        color: var(--text);
-        font-weight: 700;
-        pointer-events: none;
-      }
-
-      .pub-note-line {
-        margin: -0.75rem 0 1.5rem 0;
-        color: var(--muted);
-        font-size: 0.88rem;
-        font-style: italic;
-      }
-
-      .topic-group {
-        margin-bottom: 2rem;
-      }
-
-      .topic-group:last-child {
-        margin-bottom: 0;
-      }
-
-      .topic-group h3 {
-        margin: 0 0 1rem 0;
-        font-size: 1.15rem;
-        color: var(--text);
-        font-weight: 600;
-        background: #f8fafc;
-        padding: 0.4rem 0.75rem;
-        border-radius: 6px;
-        border-left: 3px solid #cbd5e1;
-      }
-
-      .hidden {
-        display: none !important;
-      }
-
-      .footer {
-        padding: 2rem 0 0;
-        color: var(--muted);
-        font-size: 0.88rem;
-        border-top: 1px solid var(--line);
-        margin-top: 3rem;
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-
-      .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-        transition: opacity 400ms cubic-bezier(0.215, 0.61, 0.355, 1), transform 400ms cubic-bezier(0.215, 0.61, 0.355, 1);
-      }
-
-      @media (min-width: 760px) {
+      @media (max-width: 700px) {
+        .page, .nav { width: calc(100% - 2.25rem); }
+        .nav { justify-content: center; }
+        .nav a, .nav a:last-child { padding-inline: 0.6rem; }
         .intro {
-          grid-template-columns: 240px minmax(0, 1fr);
+          grid-template-columns: clamp(6rem, 21vw, 8rem) minmax(0, 1fr);
+          grid-template-areas: "portrait identity" "bio bio";
+          gap: 1rem;
+          padding-block: 1.6rem 1.2rem;
         }
-
-        .publication {
-          grid-template-columns: 240px minmax(0, 1fr);
-          align-items: start;
-        }
+        .identity { align-self: center; }
+        .position, .profile-links { font-size: 0.86rem; }
+        .vision-list { grid-template-columns: 1fr; }
+        .publication { grid-template-columns: minmax(9rem, 30%) minmax(0, 1fr); gap: 1rem; }
       }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          transition-duration: 1ms !important;
-          animation: none !important;
-        }
-
-        .reveal,
-        .reveal.is-visible {
-          opacity: 1;
-          transform: none;
-        }
+      @media (max-width: 520px) {
+        .publication { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+        .preview { width: min(100%, 24rem); justify-self: center; }
+        .preview img, .preview video { max-height: 14rem; }
       }
     </style>
   </head>
   <body>
-    <header class="site-header">
+    <header>
       <nav class="nav" aria-label="Primary">
-        <a class="brand" href="#about">Dan Wang</a>
-        <div class="nav-links">
-          <a href="#about" class="active">Home</a>
-          <a href="#publications">Publications</a>
-        </div>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
       </nav>
     </header>
 
     <main class="page">
-      <section id="about" class="intro reveal">
-        <aside class="profile">
-          <div class="avatar" aria-hidden="true"><img src="images/photo/IMG246.jpg" alt="Photo Dan Wang"></div>
-          <div>
-            <h1>Dan Wang</h1>
-            <div class="link-line">
-              <a href="https://scholar.google.com/citations?user=tHbMyNoAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
-              /
-              <a href="mailto:dan.wang.ubc@gmail.com" target="_blank" rel="noreferrer">Email</a>
-            </div>
+      <section id="about" class="intro" aria-labelledby="name">
+        <img class="portrait" src="images/photo/IMG246.jpg" width="1280" height="1706" alt="Dan Wang">
+        <div class="identity">
+          <h1 id="name">Dan Wang</h1>
+          <p class="position">Assistant Professor · <a href="https://cs.arizona.edu" target="_blank" rel="noreferrer">University of Arizona</a></p>
+          <div class="profile-links">
+            <a href="https://scholar.google.com/citations?user=tHbMyNoAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
+            <a href="mailto:dan.wang.ubc@gmail.com">Email</a>
           </div>
-        </aside>
-
-        <div class="content">
-          <p>
-            My name is Dan Wang, and I am an Assistant Professor at the <a href="https://cs.arizona.edu" target="_blank" rel="noreferrer">University of Arizona</a>. Previously, I was a Postdoc in the group of Professor
+        </div>
+        <p class="bio">
+          Previously, I was a Postdoc in the group of Professor
             <a href="https://cseweb.ucsd.edu/~ravir/" target="_blank" rel="noreferrer">Ravi Ramamoorthi</a> at the
             <a href="https://cse.ucsd.edu" target="_blank" rel="noreferrer">University of California San Diego</a>.
             I worked at the
@@ -515,32 +184,456 @@
             and Professor
             <a href="https://bme.ubc.ca/?directory=tim-salcudean" target="_blank" rel="noreferrer">Tim Salcudean</a>.
             <!-- I obtained my Master's and Bachelor's degrees from Beihang University. -->
-          </p>
-          <p>
-            My research lies at the intersection of computer vision, computer graphics, and artificial intelligence. I am broadly interested in enabling AI systems to perceive, reconstruct, understand, and interact with the physical world.
-            <!-- My research lies at the intersection of Computer Graphics, Computer Vision, and Artificial Intelligence, with the overarching goal of advancing AI systems that seamlessly integrate environmental understanding with adaptive interaction to enhance human life. I focus on developing next-generation 3D reconstruction and rendering methods for human characters and complex dynamic scenes. By unifying classical graphics principles with modern deep learning approaches, my work aims to build systems that are not only high-performing, but also interpretable and physically grounded. -->
-          </p>
+        </p>
+      </section>
+
+      <aside class="recruitment" aria-labelledby="openings">
+        <h2 id="openings">Ph.D. openings</h2>
+        <p>I am actively recruiting motivated Ph.D., master, and intern students to join my research group, with openings expected as early as <strong>Fall 2027</strong>. Please apply through the official Ph.D. application process at the University of Arizona and list my name in your application. You are also welcome to email me your CV/resume, transcripts, and a brief description of your research interests.</p>
+      </aside>
+
+      <section class="section" id="research">
+        <h2>Research</h2>
+        <p>My research lies at the intersection of computer vision, computer graphics, and artificial intelligence. I am broadly interested in enabling AI systems to perceive, reconstruct, understand, and interact with the physical world.</p>
+        <dl class="vision-list">
+          <div>
+            <dt>Physics-Informed World Modeling and Simulation</dt>
+            <dd>Faithfully capture and understand real-world physical rules and actions, and then enable modeling and simulating physical actions, material behaviors, and complex real-world scenarios.</dd>
+          </div>
+          <div>
+            <dt>Physical Scene Perception and Reasoning</dt>
+            <dd>Infer geometry, motion, physical properties, and causal relationships from visual and multimodal observations, enabling machines to reason about how physical scenes evolve and how agents can interact with them.</dd>
+          </div>
+          <div>
+            <dt>3D/4D Generation and Reconstruction</dt>
+            <dd>Reconstruct and generate temporally and semantically consistent 3D/4D worlds from sparse or partial observations, supporting controllable scene creation, simulation-ready digital twins, and immersive embodied-AI environments.</dd>
+          </div>
+          <div>
+            <dt>Explainable &amp; Trustworthy AI</dt>
+            <dd>Transform opaque neural models into transparent and interpretable systems with explicit semantic structure, ensuring reliable, controllable, and accountable AI-driven decisions.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" id="publications">
+        <h2>Publications</h2>
+        <p class="pub-note-line">* Equal contribution · † Corresponding author</p>
+        <div class="publication-list">
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/artlang-4d-demo.mp4" aria-label="ArtLang-4D demo of language commands moving cabinet doors and drawers" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://sylviayuan-sy.github.io/ArtLang-4D-page/" target="_blank" rel="noreferrer">ArtLang-4D: Articulation-Aware Dynamic Language Fields from Monocular Videos</a></h3>
+              <p class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</p>
+              <p class="venue">arXiv 2026</p>
+              <p class="publication-description">ArtLang-4D learns how an object&#x27;s parts move from a monocular RGB-D video. It ties each part&#x27;s language features to its joint position, so a command can select a particular drawer and move it to the requested state.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2611.33511" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://sylviayuan-sy.github.io/ArtLang-4D-page/" target="_blank" rel="noreferrer">Project</a>
+                <a href="images/publication_preview/artlang-4d-framework.webp" target="_blank" rel="noreferrer">Framework</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/artkit-demo.mp4" aria-label="ArtKit reconstruction of a D&#x27;Claw robotic gripper opening and closing" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://sylviayuan-sy.github.io/ArtKit-page/" target="_blank" rel="noreferrer">ArtKit: Motion-Driven Re-Segmentation and Link Re-Generation for Articulated Objects from RGB-D Video</a></h3>
+              <p class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Vivian Yu, Ravi Ramamoorthi, Xinrui Cui†</p>
+              <p class="venue">arXiv 2026</p>
+              <p class="publication-description">ArtKit reconstructs complete moving parts from a single RGB-D video, including surfaces the camera never sees. It uses tracked motion to split or merge generated parts, fits their joints against observed depth, and regenerates each link to improve its shape.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2611.33403" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://sylviayuan-sy.github.io/ArtKit-page/" target="_blank" rel="noreferrer">Project</a>
+                <a href="images/publication_preview/artkit-framework.webp" target="_blank" rel="noreferrer">Framework</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/arttet-demo.mp4" aria-label="Orbit around an ArtTet cabinet reconstruction showing its moving parts" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://sylviayuan-sy.github.io/ArtTet-page/" target="_blank" rel="noreferrer">ArtTet: Watertight Part Meshes of Articulated Objects from Rigid-Body Rules and Partitioned Marching Tetrahedra</a></h3>
+              <p class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</p>
+              <p class="venue">arXiv 2026</p>
+              <p class="publication-description">ArtTet uses multi-view RGB-D observations of an object in two positions to infer its rigid parts and joints. It partitions a tetrahedral grid by part, then extracts a closed mesh in each region so neighboring parts can move without sharing geometry.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2611.33382" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://sylviayuan-sy.github.io/ArtTet-page/" target="_blank" rel="noreferrer">Project</a>
+                <a href="images/publication_preview/arttet-framework.webp" target="_blank" rel="noreferrer">Framework</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/new_forces_falling.mp4" aria-label="PhysConvex simulation of an object falling under new forces" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://danalaina.github.io/physconvex_webpage/" target="_blank" rel="noreferrer">PhysConvex: Physics-Informed 3D Dynamic Convex Radiance Fields for Reconstruction and Simulation</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>*, Xinrui Cui*, Serge Belongie, Ravi Ramamoorthi</p>
+              <p class="venue">ECCV 2026</p>
+              <p class="publication-description">We present PhysConvex, a physics-informed dynamic convex field, that can preserve geometry, explain motion through physics, and generalize to future or new physical conditions. PhysConvex represents a dynamic object as material-space deformable convex primitives whose boundary is advected by physical dynamics. We further introduce a mesh-free reduced-order convex simulator in which neural skinning modes define physics-based deformation bases directly over deformable convex supports.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2602.18886" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://danalaina.github.io/physconvex_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/artlang/artlang_web.mp4" aria-label="ArtLang demonstration of language-controlled part motion" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://artlang2026.github.io/artlang-site/" target="_blank" rel="noreferrer">ArtLang: Structured Language-to-Kinematics Grounding for Articulated 3D Actuation</a></h3>
+              <p class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui</p>
+              <p class="venue">arXiv 2026</p>
+              <p class="publication-description">We present ArtLang, a framework that enables open-vocabulary language control for reconstructed articulated objects by binding semantic language features to a 3D semantic-kinematic graph. It parses natural language commands into directive graphs and solves a global grounding problem to resolve semantic, spatial, relational, and kinematic constraints.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2608.15419" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://artlang2026.github.io/artlang-site/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/artmesh-demo.mp4" aria-label="ArtMesh demo showing reconstructed triangle meshes with articulated parts" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://sylviayuan-sy.github.io/ArtMesh-page/" target="_blank" rel="noreferrer">ArtMesh: Part-Aware Articulated Mesh Fields with Motion-Consistent Dynamics</a></h3>
+              <p class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</p>
+              <p class="venue">arXiv 2026</p>
+              <p class="publication-description">We present ArtMesh that improves articulated 3D object reconstruction by using a mesh-based rendering backbone instead of point-based Gaussian Splatting. By leveraging part-aware remeshing and motion consistency constraints, it achieves superior geometric reconstruction and joint estimation, especially on complex objects with many moving parts.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2605.16582" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://sylviayuan-sy.github.io/ArtMesh-page/" target="_blank" rel="noreferrer">Project</a>
+                <a href="https://huggingface.co/datasets/ArtMesh2026/Articulate100" target="_blank" rel="noreferrer">Dataset</a>
+                <a href="images/publication_preview/artmesh-framework.webp" target="_blank" rel="noreferrer">Framework</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/teaser-SR.png" width="1700" height="925" loading="lazy" alt="SR teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://hssmac.github.io/SpaSemSR_web/" target="_blank" rel="noreferrer">Revisiting the Perception-Distortion Trade-off with Spatial-Semantic Guided Super-Resolution</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>, Haiyan Sun, Shan Du, Z. Jane Wang, Zhaochong An, Serge Belongie, Xinrui Cui</p>
+              <p class="venue">arXiv 2026</p>
+              <p class="publication-description">We propose a spatial-semantic guided diffusion framework that integrates spatial-grounded textual guidance and semantic-enhanced visual guidance to achieve a superior balance in the perception-distortion trade-off, producing super-resolution results that are both perceptually realistic and structurally faithful.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2603.14112" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://hssmac.github.io/SpaSemSR_web/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/teaser-YXLiu.png" width="2551" height="1208" loading="lazy" alt="Evolution Flow teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://xrcui.github.io/EvolutionFlow_webpage/" target="_blank" rel="noreferrer">Interpretable Concept Evolution Flow in Diffusion Models</a></h3>
+              <p class="publication-meta">Yuxuan Liu, <strong>Dan Wang</strong>, Xinrui Cui</p>
+              <p class="venue">Coming soon, 2026</p>
+              <div class="paper-links">
+                <a href="https://xrcui.github.io/EvolutionFlow_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/icml26-RAIGen.png" width="1499" height="448" loading="lazy" alt="RAIGen teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://arxiv.org/pdf/2602.06806" target="_blank" rel="noreferrer">RAIGen: Rare Attribute Identification in Text-to-Image Generative Models</a></h3>
+              <p class="publication-meta">Silpa Vadakkeeveetil Sreelatha, <strong>Dan Wang</strong>, Serge Belongie, Muhammad Awais, Anjan Dutta</p>
+              <p class="venue">ICML 2026</p>
+              <p class="publication-description">We introduce a novelframework for rare attribute identification in diffusion models, extending bias analysis from predefined fairness categories or majority-dominant features to the systematic identification of underrepresented attributes encoded in model representations.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2602.06806" target="_blank" rel="noreferrer">Paper</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/siggraph25-cup_plane_relight.mp4" aria-label="Relighting a cup and a plane with Gaussian surfels" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://raymondjiangkw.github.io/radiositygs.github.io/" target="_blank" rel="noreferrer">Differentiable Light Transport with Gaussian Surfels via Adapted Radiosity for Efficient Relighting and Geometry Reconstruction</a></h3>
+              <p class="publication-meta">Kaiwen Jiang, Jia-Mu Sun, Zilu Li, <strong>Dan Wang</strong>, Tzu-Mao Li, Ravi Ramamoorthi</p>
+              <p class="venue">SIGGRAPH Asia 2025 (ACM TOG)</p>
+              <p class="publication-description">We adopt Gaussian surfels as the primitives and build an efficient framework for differentiable light transport, inspired from the classic radiosity theory.</p>
+              <div class="paper-links">
+                <a href="https://cseweb.ucsd.edu/~ravir/kaiwensiga25.pdf" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://raymondjiangkw.github.io/radiositygs.github.io/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/neurocomputing25-3d_aware_demo.gif" width="1260" height="508" loading="lazy" alt="StyleMorpheus teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://peizhiyan.github.io/docs/morpheus/index.html" target="_blank" rel="noreferrer">StyleMorpheus: Learning a StyleGAN-based 3D-aware morphable face model with a disentangled style space</a></h3>
+              <p class="publication-meta">Peizhi Yan, Rabab Ward, <strong>Dan Wang</strong>, Qiang Tang, Shan Du</p>
+              <p class="venue">Neurocomputing, 2025</p>
+              <p class="publication-description">We propose the StyleMorpheus 3D-aware face model, the first style-based neural 3DMM that can be successfully trained on in-the-wild 2D face images and supports various applications such as single-image 3D-aware face reconstruction and face editing.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2503.11792" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://peizhiyan.github.io/docs/morpheus/index.html" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <video src="images/publication_preview/icml24-Girl_16k_mov8sek_squaare.mp4" aria-label="Coarse-to-fine tensor train reconstruction" autoplay loop muted playsinline controls preload="metadata"></video>
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://sebulo.github.io/PuTT_website/" target="_blank" rel="noreferrer">Coarse-To-Fine Tensor Trains for Compact Visual Representations</a></h3>
+              <p class="publication-meta">Sebastian Loeschcke, <strong>Dan Wang</strong>, Christian Leth-Espensen, Serge Belongie, J Michael Kastoryano, Sagie Benaim</p>
+              <p class="venue">ICML 2024</p>
+              <p class="publication-description">We propose PuTT (Prolongation Upsampling Tensor Train) to overcome optimization bottlenecks in compact tensor train representations for visual data. By implementing a novel coarse-to-fine upsampling strategy, PuTT incrementally refines tensor networks, outperforming existing tensor-based methods in compression, denoising, and novel view synthesis tasks.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2406.04332" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://sebulo.github.io/PuTT_website/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/flow-innerf.png" width="2224" height="958" loading="lazy" alt="InNeRF teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://danalaina.github.io/InNeRF_webpage/" target="_blank" rel="noreferrer">InNeRF: Learning Interpretable Radiance Fields for Generalizable 3D Scene Representation and Rendering</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui</p>
+              <p class="venue">ACM Multimedia, 2024</p>
+              <p class="publication-description">We propose InNeRF, an end-to-end Transformer-based framework that unifies source-view fusion and target-view rendering into a single interpretable process. By modeling the complex relationships between adjacent points along a query ray and their projected 2D source pixels, it improves geometric and appearance consistency, outperforming existing neural rendering methods under large viewpoint disparities.</p>
+              <div class="paper-links">
+                <a href="https://danalaina.github.io/InNeRF_webpage/static/paper/InNeRF.pdf" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://danalaina.github.io/InNeRF_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/cvpr24-COSeg.jpg" width="3861" height="1615" loading="lazy" alt="COSeg teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://github.com/ZhaochongAn/COSeg?tab=readme-ov-file" target="_blank" rel="noreferrer">Rethinking Few-shot 3D Point Cloud Semantic Segmentation</a></h3>
+              <p class="publication-meta">Zhaochong An, Guolei Sun, Yun Liu, Fayao Liu, Zongwei Wu, <strong>Dan Wang</strong>, Luc Van Gool, Serge Belongie</p>
+              <p class="venue">CVPR 2024</p>
+              <p class="publication-description">We re-evaluate few-shot 3D point cloud semantic segmentation by addressing foreground leakage and sparse point distribution with a new standardized benchmark. It introduces COSeg (Correlation Optimization Segmentation), which shifts the focus from feature optimization to correlation optimization using class-specific multi-prototypical correlations, hyper-correlation augmentation, and base prototype calibration to achieve superior accuracy.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2403.00592" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://github.com/ZhaochongAn/COSeg?tab=readme-ov-file" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/TAI23-workflow.jpeg" width="4100" height="1750" loading="lazy" alt="Federated learning teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10192272" target="_blank" rel="noreferrer">Contrastive-enhanced Domain Generalization with Federated Learning</a></h3>
+              <p class="publication-meta">Xinhui Yu, <strong>Dan Wang</strong>, Martin McKeown, Z. Jane Wang</p>
+              <p class="venue">IEEE Transactions on Artificial Intelligence, 2023</p>
+              <p class="publication-description">We propose a contrastive-enhanced domain generalization (DG) framework within a federated learning paradigm to address data privacy and distribution shifts. It utilizes a task-focused instance normalization module alongside a prototype-based contrastive loss to achieve robust classwise alignment across domains, demonstrating high performance in both fully supervised and semisupervised settings.</p>
+              <div class="paper-links">
+                <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10192272" target="_blank" rel="noreferrer">Paper</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/icip23-framework.jpg" width="1291" height="529" loading="lazy" alt="HeadNerf+ teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://peizhiyan.github.io/docs/headnerf+/index.html" target="_blank" rel="noreferrer">Learning Disentangled Features for Nerf-Based Face Reconstruction</a></h3>
+              <p class="publication-meta">Peizhi Yan, Rabab Ward, <strong>Dan Wang</strong>, Qiang Tang, Shan Du</p>
+              <p class="venue">ICIP 2023</p>
+              <p class="publication-description">We propose a fast 3D-aware face reconstruction framework to solve HeadNeRF&#x27;s speed and geometric limitations. By training a dedicated encoder for direct feature extraction and integrating a lightweight semantic segmentation network with a facial-parts-based loss, the method significantly reduces reconstruction time while improving accuracy.</p>
+              <div class="paper-links">
+                <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10222432" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://peizhiyan.github.io/docs/headnerf+/index.html" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/GRSL22-framework.png" width="1315" height="732" loading="lazy" alt="Hyperspectral classification teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9970573" target="_blank" rel="noreferrer">Cross-Domain Few-Shot Contrastive Learning for Hyperspectral Images Classification</a></h3>
+              <p class="publication-meta">Suhua Zhang, Zhikui Chen, <strong>Dan Wang</strong>, Z. Jane Wang</p>
+              <p class="venue">IEEE Geoscience and Remote Sensing Letters, 2022</p>
+              <p class="publication-description">We introduce a few-shot contrastive learning model for hyperspectral image (HSI) classification to overcome the challenges of limited labeled data and high computational costs. By pairing a 3D-CNN backbone with a contrastive learning framework, it mitigates high interclass similarity and large intraclass variance, outperforming state-of-the-art models across five datasets.</p>
+              <div class="paper-links">
+                <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9970573" target="_blank" rel="noreferrer">Paper</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/TIM22-framework.jpeg" width="6159" height="2605" loading="lazy" alt="Image fusion teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10192272" target="_blank" rel="noreferrer">Transformer-Based End-to-End Anatomical and Functional Image Fusion</a></h3>
+              <p class="publication-meta">Jing Zhang, Aiping Liu, <strong>Dan Wang</strong>, Yu Liu, Z. Jane Wang, Xun Chen</p>
+              <p class="venue">IEEE Transactions on Instrumentation and Measurement, 2022</p>
+              <p class="publication-description">We propose a contrastive-enhanced domain generalization (DG) framework within a federated learning paradigm to address data privacy and distribution shifts. It utilizes a task-focused instance normalization module alongside a prototype-based contrastive loss to achieve robust classwise alignment across domains, demonstrating high performance in both fully supervised and semisupervised settings.</p>
+              <div class="paper-links">
+                <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10192272" target="_blank" rel="noreferrer">Paper</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/flow-evolt.png" width="1772" height="791" loading="lazy" alt="EVolT teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://danalaina.github.io/evolt_webpage/" target="_blank" rel="noreferrer">Multi-View 3D Reconstruction With Transformers</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Zhengxia Zou, Tianyang Shi, Septimiu Salcudean, Z. Jane Wang, Rabab Ward</p>
+              <p class="venue">ICCV 2021 · <span class="oral-tag">Oral Presentation</span></p>
+              <p class="publication-description">We present a novel Transformer-based framework for multi-view 3D reconstruction that effectively captures long-range dependencies across views, leading to improved reconstruction quality and robustness.</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2103.12957" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://danalaina.github.io/evolt_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/flow-chain.jpg" width="2126" height="1289" loading="lazy" alt="CHAIN teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://danalaina.github.io/chain_webpage/" target="_blank" rel="noreferrer">Interpreting Bottom-Up Decision-Making of CNNs via Hierarchical Inference</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Rabab Ward, Z. Jane Wang</p>
+              <p class="venue">IEEE Transactions on Image Processing, 2021</p>
+              <p class="publication-description">We propose an interpretation scheme that explains CNN decision-making by backwardly decomposing high-level semantic concepts into a hierarchy of lower-level visual concepts across different network layers, mimicking the bottom-up hierarchical logic of human visual recognition.</p>
+              <div class="paper-links">
+                <a href="https://danalaina.github.io/chain_webpage/static/paper/CHAIN.pdf" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://danalaina.github.io/chain_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/fig2-chip.png" width="680" height="629" loading="lazy" alt="CHIP teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://danalaina.github.io/chip_webpage/" target="_blank" rel="noreferrer">CHIP: Channel-Wise Disentangled Interpretation of Deep Convolutional Neural Networks</a></h3>
+              <p class="publication-meta">Xinrui Cui*, <strong>Dan Wang*</strong>, Z. Jane Wang</p>
+              <p class="venue">IEEE Transactions on Neural Networks and Learning Systems, 2020</p>
+              <p class="publication-description">We propose a channel-wise disentangled interpretation method that identifies the most influential channels in a CNN for a given prediction and disentangles their contributions to different visual concepts, providing a more detailed and interpretable explanation of the model’s decision-making process.</p>
+              <div class="paper-links">
+                <a href="https://danalaina.github.io/chip_webpage/static/paper/CHIP.pdf" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://danalaina.github.io/chip_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/showcase-flowin.jpg" width="3150" height="2510" loading="lazy" alt="FLOWIN teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://danalaina.github.io/flowin_webpage/" target="_blank" rel="noreferrer">Feature-Flow Interpretation of Deep Convolutional Neural Networks</a></h3>
+              <p class="publication-meta">Xinrui Cui, <strong>Dan Wang†</strong>, Z. Jane Wang</p>
+              <p class="venue">IEEE Transactions on Multimedia, 2020</p>
+              <p class="publication-description">We propose a feature-flow interpretation method that learns the flow of information through a CNN by tracking the activation patterns of features across layers, revealing how different features contribute to the final prediction.</p>
+              <div class="paper-links">
+                <a href="https://danalaina.github.io/flowin_webpage/static/paper/FLOWIN.pdf" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://danalaina.github.io/flowin_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/model0-mint.jpg" width="2835" height="3539" loading="lazy" alt="MINT teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://danalaina.github.io/mint_webpage/" target="_blank" rel="noreferrer">Multi-Scale Interpretation Model for Convolutional Neural Networks: Building Trust Based on Hierarchical Interpretation</a></h3>
+              <p class="publication-meta">Xinrui Cui, <strong>Dan Wang†</strong>, Z. Jane Wang</p>
+              <p class="venue">IEEE Transactions on Multimedia, 2019</p>
+              <p class="publication-description">We propose a multi-scale interpretation model that provides hierarchical explanations of CNN predictions by interpreting the model’s decision-making process at multiple levels of abstraction.</p>
+              <div class="paper-links">
+                <a href="https://danalaina.github.io/mint_webpage/static/paper/MINT.pdf" target="_blank" rel="noreferrer">Paper</a>
+                <a href="https://danalaina.github.io/mint_webpage/" target="_blank" rel="noreferrer">Project</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/fig-SPaUnM.png" width="3148" height="1475" loading="lazy" alt="Hyperspectral sparse unmixing results">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=8082740" target="_blank" rel="noreferrer">Robust Sparse Unmixing for Hyperspectral Imagery</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>, Zhenwei Shi, Xinrui Cui</p>
+              <p class="venue">IEEE Transactions on Geoscience &amp; Remote Sensing, 2018</p>
+              <p class="publication-description">We propose a robust sparse unmixing method for hyperspectral imagery that incorporates spatial information and a novel regularization term to improve the accuracy and robustness of unmixing results.</p>
+              <div class="paper-links">
+                <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=8082740" target="_blank" rel="noreferrer">Paper</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/flow-SLSeg.jpeg" width="1488" height="733" loading="lazy" alt="Sea-land segmentation teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://www.tandfonline.com/doi/full/10.1080/01431161.2017.1317938" target="_blank" rel="noreferrer">Multi-feature Sea-land Segmentation based on Pixel-wise Learning for Optical Remote-sensing Imagery</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Fengying Xie, Zhiguo Jiang, Zhenwei Shi</p>
+              <p class="venue">International Journal of Remote Sensing, 2017</p>
+              <div class="paper-links">
+                <a href="https://www.tandfonline.com/doi/full/10.1080/01431161.2017.1317938" target="_blank" rel="noreferrer">Paper</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication">
+            <div class="preview">
+              <img src="images/publication_preview/IGARSS16-abundancemap.jpeg" width="1750" height="1480" loading="lazy" alt="IGARSS teaser">
+            </div>
+            <div>
+              <h3 class="publication-title"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=7730820" target="_blank" rel="noreferrer">Collaborative sparse unmixing of hyperspectral data using L2,P norm</a></h3>
+              <p class="publication-meta"><strong>Dan Wang</strong>, Zhenwei Shi, Wei Tang</p>
+              <p class="venue">International Geoscience and Remote Sensing Symposium 2016</p>
+              <div class="paper-links">
+                <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=7730820" target="_blank" rel="noreferrer">Paper</a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="reveal">
-        <h2>Research Vision</h2>
-        <ol class="vision-list">
-          <li><strong>Physics-Informed World Modeling and Simulation</strong>: Faithfully capture and understand real-world physical rules and actions, and then enable modeling and simulating physical actions, material behaviors, and complex real-world scenarios.</li>
-          <li><strong>Physical Scene Perception and Reasoning</strong>: Infer geometry, motion, physical properties, and causal relationships from visual and multimodal observations, enabling machines to reason about how physical scenes evolve and how agents can interact with them.</li>
-          <li><strong>3D/4D Generation and Reconstruction</strong>: Reconstruct and generate temporally and semantically consistent 3D/4D worlds from sparse or partial observations, supporting controllable scene creation, simulation-ready digital twins, and immersive embodied-AI environments.</li>
-          <li><strong>Explainable &amp; Trustworthy AI</strong>: Transform opaque neural models into transparent and interpretable systems with explicit semantic structure, ensuring reliable, controllable, and accountable AI-driven decisions.</li>
-        </ol>
-      </section>
-
-      <div class="callout-recruitment">
-        <h4>🚀 Ph.D. Openings Available</h4>
-        <p>I am actively recruiting motivated Ph.D., master, and intern students to join my research group, with openings expected as early as <strong>Fall 2027</strong>. Please apply through the official Ph.D. application process at the University of Arizona and list my name in your application. You are also welcome to email me your CV/resume, transcripts, and a brief description of your research interests.</p>
-      </div>
-
-      <section class="reveal">
+      <section class="section" id="awards">
         <h2>Selected Awards</h2>
-        <ul class="simple-list">
+        <ul class="awards-list">
           <li>NSERC Postdoctoral Fellowship</li>
           <li>International Doctoral Fellowship </li>
           <li>Faculty of Applied Science Graduate Awards </li>
@@ -550,689 +643,10 @@
         </ul>
       </section>
 
-      <section id="publications" class="reveal">
-        <div class="pub-heading">
-          <h2 style="margin-bottom: 0; border-bottom: 0; padding-bottom: 0;">Publications</h2>
-          <div class="pub-switcher">
-            View by:
-            <!-- <button type="button" data-view="selected">Selected</button>
-            / -->
-            <button type="button" class="active" data-view="date">All by Date</button>
-            <!-- /
-            <button type="button" data-view="topic">All by Topic</button> -->
-          </div>
-        </div>
-        <p class="pub-note-line">(* indicates equal contributions, † indicates corresponding author)</p>
-
-        <!-- <div class="pub-view hidden" data-pub-view="selected">
-          <div class="publication-list">
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/teaser-physconvex.png" alt="PhysConvex teaser"></div>
-              <div>
-                <div class="publication-title">PhysConvex: Physics-Informed 3D Dynamic Convex Radiance Fields for Reconstruction and Simulation</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Serge Belongie, Ravi Ramamoorthi</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ECCV 2026</span>
-                  <a href="https://arxiv.org/pdf/2602.18886" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/physconvex_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/teaser-SR.png" alt="SR teaser"></div>
-              <div>
-                <div class="publication-title">Revisiting the Perception-Distortion Trade-off with Spatial-Semantic Guided Super-Resolution</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Haiyan Sun, Shan Du, Z. Jane Wang, Zhaochong An, Serge Belongie, Xinrui Cui*</div>
-                <div class="publication-note">
-                  <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2603.14112" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://hssmac.github.io/SpaSemSR_web/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><video src="images/publication_preview/siggraph25-cup_plane_relight.mp4" autoplay loop muted playsinline></video></div>
-              <div>
-                <div class="publication-title">Differentiable Light Transport with Gaussian Surfels via Adapted Radiosity for Efficient Relighting and Geometry Reconstruction</div>
-                <div class="publication-meta">Kaiwen Jiang, Jia-Mu Sun, Zilu Li, <strong>Dan Wang</strong>, Tzu-Mao Li, Ravi Ramamoorthi</div>
-                <div class="publication-note">
-                  <span class="venue-tag">SIGGRAPH Asia 2025 (ACM TOG)</span>
-                  <a href="https://cseweb.ucsd.edu/~ravir/kaiwensiga25.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://raymondjiangkw.github.io/radiositygs.github.io/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><video src="images/publication_preview/icml24-Girl_16k_mov8sek_squaare.mp4" autoplay loop muted playsinline></video></div>
-              <div>
-                <div class="publication-title">Coarse-To-Fine Tensor Trains for Compact Visual Representations</div>
-                <div class="publication-meta">Sebastian Loeschcke, <strong>Dan Wang</strong>, Christian Leth-Espensen, Serge Belongie, J Michael Kastoryano, Sagie Benaim</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ICML 2024</span>
-                  <a href="https://arxiv.org/pdf/2406.04332" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://sebulo.github.io/PuTT_website/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/flow-innerf.png" alt="InNeRF teaser"></div>
-              <div>
-                <div class="publication-title">InNeRF: Learning Interpretable Radiance Fields for Generalizable 3D Scene Representation and Rendering</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ACM Multimedia 2024</span>
-                  <a href="https://danalaina.github.io/InNeRF_webpage/static/paper/InNeRF.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/InNeRF_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/flow-evolt.png" alt="EVolT teaser"></div>
-              <div>
-                <div class="publication-title">Multi-View 3D Reconstruction With Transformers</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Zhengxia Zou, Tianyang Shi, Septimiu Salcudean, Z. Jane Wang, Rabab Ward</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ICCV 2021</span>
-                  <span class="oral-tag">Oral Presentation</span>
-                  <a href="https://arxiv.org/pdf/2103.12957" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/evolt_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/flow-chain.jpg" alt="CHAIN teaser"></div>
-              <div>
-                <div class="publication-title">Interpreting Bottom-Up Decision-Making of CNNs via Hierarchical Inference</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Rabab Ward, Z. Jane Wang</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE TIP 2021</span>
-                  <a href="https://danalaina.github.io/chain_webpage/static/paper/CHAIN.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/chain_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/fig2-chip.png" alt="CHIP teaser"></div>
-              <div>
-                <div class="publication-title">CHIP: Channel-Wise Disentangled Interpretation of Deep Convolutional Neural Networks</div>
-                <div class="publication-meta">Xinrui Cui, <strong>Dan Wang</strong>, Z. Jane Wang</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE TNNLS 2020</span>
-                  <a href="https://danalaina.github.io/chip_webpage/static/paper/CHIP.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/chip_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div> -->
-
-        <div class="pub-view" data-pub-view="date">
-          <div class="publication-list">
-
-            <article class="publication">
-              <div class="teaser-stack">
-                <a href="images/publication_preview/artlang-4d-framework.webp" target="_blank" rel="noreferrer">
-                  <img class="teaser-box" src="images/publication_preview/artlang-4d-framework.webp" width="2600" height="1217" loading="lazy" alt="ArtLang-4D framework showing how part geometry, joint motion, and language features share an articulation coordinate">
-                </a>
-                <video class="teaser-box" src="images/publication_preview/artlang-4d-demo.mp4" aria-label="ArtLang-4D demo of language commands moving cabinet doors and drawers" autoplay loop muted playsinline controls preload="metadata"></video>
-              </div>
-              <div>
-                <div class="publication-title">ArtLang-4D: Articulation-Aware Dynamic Language Fields from Monocular Videos</div>
-                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</div>
-                <div class="publication-description">ArtLang-4D learns how an object's parts move from a monocular RGB-D video. It ties each part's language features to its joint position, so a command can select a particular drawer and move it to the requested state.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2611.33511" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://sylviayuan-sy.github.io/ArtLang-4D-page/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-stack">
-                <a href="images/publication_preview/artkit-framework.webp" target="_blank" rel="noreferrer">
-                  <img class="teaser-box" src="images/publication_preview/artkit-framework.webp" width="2600" height="1031" loading="lazy" alt="ArtKit framework showing how motion tracks refine generated parts and how depth observations guide joint fitting">
-                </a>
-                <video class="teaser-box" src="images/publication_preview/artkit-demo.mp4" aria-label="ArtKit reconstruction of a D'Claw robotic gripper opening and closing" autoplay loop muted playsinline controls preload="metadata"></video>
-              </div>
-              <div>
-                <div class="publication-title">ArtKit: Motion-Driven Re-Segmentation and Link Re-Generation for Articulated Objects from RGB-D Video</div>
-                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Vivian Yu, Ravi Ramamoorthi, Xinrui Cui†</div>
-                <div class="publication-description">ArtKit reconstructs complete moving parts from a single RGB-D video, including surfaces the camera never sees. It uses tracked motion to split or merge generated parts, fits their joints against observed depth, and regenerates each link to improve its shape.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2611.33403" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://sylviayuan-sy.github.io/ArtKit-page/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-stack">
-                <a href="images/publication_preview/arttet-framework.webp" target="_blank" rel="noreferrer">
-                  <img class="teaser-box" src="images/publication_preview/arttet-framework.webp" width="2400" height="780" loading="lazy" alt="ArtTet framework showing joint inference, tetrahedral partitioning, and watertight mesh extraction for each part">
-                </a>
-                <video class="teaser-box" src="images/publication_preview/arttet-demo.mp4" aria-label="Orbit around an ArtTet cabinet reconstruction showing its moving parts" autoplay loop muted playsinline controls preload="metadata"></video>
-              </div>
-              <div>
-                <div class="publication-title">ArtTet: Watertight Part Meshes of Articulated Objects from Rigid-Body Rules and Partitioned Marching Tetrahedra</div>
-                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</div>
-                <div class="publication-description">ArtTet uses multi-view RGB-D observations of an object in two positions to infer its rigid parts and joints. It partitions a tetrahedral grid by part, then extracts a closed mesh in each region so neighboring parts can move without sharing geometry.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2611.33382" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://sylviayuan-sy.github.io/ArtTet-page/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-stack">
-                <div class="teaser-box"><img src="images/publication_preview/teaser-physconvex.png" alt="PhysConvex teaser"></div>
-                <div class="teaser-box"><video src="images/publication_preview/new_forces_falling.mp4" autoplay loop muted playsinline></video></div>
-              </div>
-              <div>
-                <div class="publication-title">PhysConvex: Physics-Informed 3D Dynamic Convex Radiance Fields for Reconstruction and Simulation</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>*, Xinrui Cui*, Serge Belongie, Ravi Ramamoorthi</div>
-                <div class="publication-description">We present PhysConvex, a physics-informed dynamic convex field, that can preserve geometry, explain motion through physics, and generalize to future or new physical conditions. PhysConvex represents a dynamic object as material-space deformable convex primitives whose boundary is advected by physical dynamics. We further introduce a mesh-free reduced-order convex simulator in which neural skinning modes define physics-based deformation bases directly over deformable convex supports.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ECCV 2026</span>
-                  <a href="https://arxiv.org/pdf/2602.18886" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/physconvex_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-stack">
-                <div class="teaser-box"><img src="images/publication_preview/artlang/artlang_arch.png" alt="ArtLang teaser"></div>
-                <div class="teaser-box"><video src="images/publication_preview/artlang/artlang_web.mp4" autoplay loop muted playsinline></video></div>
-              </div>
-              <div>
-                <div class="publication-title">ArtLang: Structured Language-to-Kinematics Grounding for Articulated 3D Actuation</div>
-                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui</div>
-                <div class="publication-description">We present ArtLang, a framework that enables open-vocabulary language control for reconstructed articulated objects by binding semantic language features to a 3D semantic-kinematic graph. It parses natural language commands into directive graphs and solves a global grounding problem to resolve semantic, spatial, relational, and kinematic constraints.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2608.15419" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://artlang2026.github.io/artlang-site/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-stack">
-                <a href="images/publication_preview/artmesh-framework.webp" target="_blank" rel="noreferrer">
-                  <img class="teaser-box" src="images/publication_preview/artmesh-framework.webp" width="2600" height="899" loading="lazy" alt="ArtMesh framework showing part-aware remeshing and motion constraints on mesh vertices and image pixels">
-                </a>
-                <video class="teaser-box" src="images/publication_preview/artmesh-demo.mp4" aria-label="ArtMesh demo showing reconstructed triangle meshes with articulated parts" autoplay loop muted playsinline controls preload="metadata"></video>
-              </div>
-              <div>
-                <div class="publication-title">ArtMesh: Part-Aware Articulated Mesh Fields with Motion-Consistent Dynamics</div>
-                <div class="publication-meta">Sylvia Yuan*, <strong>Dan Wang*</strong>, Ravi Ramamoorthi, Xinrui Cui†</div>
-                <div class="publication-description">We present ArtMesh that improves articulated 3D object reconstruction by using a mesh-based rendering backbone instead of point-based Gaussian Splatting. By leveraging part-aware remeshing and motion consistency constraints, it achieves superior geometric reconstruction and joint estimation, especially on complex objects with many moving parts.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2605.16582" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://sylviayuan-sy.github.io/ArtMesh-page/" target="_blank" rel="noreferrer">Project Page</a>
-                  <a href="https://huggingface.co/datasets/ArtMesh2026/Articulate100" target="_blank" rel="noreferrer">Dataset</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/teaser-SR.png" alt="SR teaser"></div>
-              <div>
-                <div class="publication-title">Revisiting the Perception-Distortion Trade-off with Spatial-Semantic Guided Super-Resolution</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Haiyan Sun, Shan Du, Z. Jane Wang, Zhaochong An, Serge Belongie, Xinrui Cui</div>
-                <div class="publication-description">We propose a spatial-semantic guided diffusion framework that integrates spatial-grounded textual guidance and semantic-enhanced visual guidance to achieve a superior balance in the perception-distortion trade-off, producing super-resolution results that are both perceptually realistic and structurally faithful.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">arXiv 2026</span>
-                  <a href="https://arxiv.org/pdf/2603.14112" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://hssmac.github.io/SpaSemSR_web/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/teaser-YXLiu.png" alt="Evolution Flow teaser"></div>
-              <div>
-                <div class="publication-title">Interpretable Concept Evolution Flow in Diffusion Models</div>
-                <div class="publication-meta">Yuxuan Liu, <strong>Dan Wang</strong>, Xinrui Cui</div>
-                <div class="publication-note">
-                  <span class="venue-tag">Coming soon, 2026</span>
-                  <a href="https://xrcui.github.io/EvolutionFlow_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/icml26-RAIGen.png" alt="RAIGen teaser"></div>
-              <div>
-                <div class="publication-title">RAIGen: Rare Attribute Identification in Text-to-Image Generative Models</div>
-                <div class="publication-meta">Silpa Vadakkeeveetil Sreelatha, <strong>Dan Wang</strong>, Serge Belongie, Muhammad Awais, Anjan Dutta</div>
-                <div class="publication-description">We introduce a novelframework for rare attribute identification in diffusion models, extending bias analysis from predefined fairness categories or majority-dominant features to the systematic identification of underrepresented attributes encoded in model representations.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ICML 2026</span>
-                  <a href="https://arxiv.org/pdf/2602.06806" target="_blank" rel="noreferrer">PDF</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><video src="images/publication_preview/siggraph25-cup_plane_relight.mp4" autoplay loop muted playsinline></video></div>
-              <div>
-                <div class="publication-title">Differentiable Light Transport with Gaussian Surfels via Adapted Radiosity for Efficient Relighting and Geometry Reconstruction</div>
-                <div class="publication-meta">Kaiwen Jiang, Jia-Mu Sun, Zilu Li, <strong>Dan Wang</strong>, Tzu-Mao Li, Ravi Ramamoorthi</div>
-                <div class="publication-description">We adopt Gaussian surfels as the primitives and build an efficient framework for differentiable light transport, inspired from the classic radiosity theory.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">SIGGRAPH Asia 2025 (ACM TOG)</span>
-                  <a href="https://cseweb.ucsd.edu/~ravir/kaiwensiga25.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://raymondjiangkw.github.io/radiositygs.github.io/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/neurocomputing25-3d_aware_demo.gif" alt="StyleMorpheus teaser"></div>
-              <div>
-                <div class="publication-title">StyleMorpheus: Learning a StyleGAN-based 3D-aware morphable face model with a disentangled style space</div>
-                <div class="publication-meta">Peizhi Yan, Rabab Ward, <strong>Dan Wang</strong>, Qiang Tang, Shan Du</div>
-                <div class="publication-description">We propose the StyleMorpheus 3D-aware face model, the first style-based neural 3DMM that can be successfully trained on in-the-wild 2D face images and supports various applications such as single-image 3D-aware face reconstruction and face editing.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">Neurocomputing, 2025</span>
-                  <a href="https://arxiv.org/pdf/2503.11792" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://peizhiyan.github.io/docs/morpheus/index.html" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><video src="images/publication_preview/icml24-Girl_16k_mov8sek_squaare.mp4" autoplay loop muted playsinline></video></div>
-              <div>
-                <div class="publication-title">Coarse-To-Fine Tensor Trains for Compact Visual Representations</div>
-                <div class="publication-meta">Sebastian Loeschcke, <strong>Dan Wang</strong>, Christian Leth-Espensen, Serge Belongie, J Michael Kastoryano, Sagie Benaim</div>
-                <div class="publication-description">We propose PuTT (Prolongation Upsampling Tensor Train) to overcome optimization bottlenecks in compact tensor train representations for visual data. By implementing a novel coarse-to-fine upsampling strategy, PuTT incrementally refines tensor networks, outperforming existing tensor-based methods in compression, denoising, and novel view synthesis tasks.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ICML 2024</span>
-                  <a href="https://arxiv.org/pdf/2406.04332" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://sebulo.github.io/PuTT_website/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/flow-innerf.png" alt="InNeRF teaser"></div>
-              <div>
-                <div class="publication-title">InNeRF: Learning Interpretable Radiance Fields for Generalizable 3D Scene Representation and Rendering</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui</div>
-                <div class="publication-description">We propose InNeRF, an end-to-end Transformer-based framework that unifies source-view fusion and target-view rendering into a single interpretable process. By modeling the complex relationships between adjacent points along a query ray and their projected 2D source pixels, it improves geometric and appearance consistency, outperforming existing neural rendering methods under large viewpoint disparities.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ACM Multimedia, 2024</span>
-                  <a href="https://danalaina.github.io/InNeRF_webpage/static/paper/InNeRF.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/InNeRF_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/cvpr24-COSeg.jpg" alt="COSeg teaser"></div>
-              <div>
-                <div class="publication-title">Rethinking Few-shot 3D Point Cloud Semantic Segmentation</div>
-                <div class="publication-meta">Zhaochong An, Guolei Sun, Yun Liu, Fayao Liu, Zongwei Wu, <strong>Dan Wang</strong>, Luc Van Gool, Serge Belongie</div>
-                <div class="publication-description">We re-evaluate few-shot 3D point cloud semantic segmentation by addressing foreground leakage and sparse point distribution with a new standardized benchmark. It introduces COSeg (Correlation Optimization Segmentation), which shifts the focus from feature optimization to correlation optimization using class-specific multi-prototypical correlations, hyper-correlation augmentation, and base prototype calibration to achieve superior accuracy.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">CVPR 2024</span>
-                  <a href="https://arxiv.org/pdf/2403.00592" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://github.com/ZhaochongAn/COSeg?tab=readme-ov-file" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/TAI23-workflow.jpeg" alt="Federated learning teaser"></div>
-              <div>
-                <div class="publication-title">Contrastive-enhanced Domain Generalization with Federated Learning</div>
-                <div class="publication-meta">Xinhui Yu, <strong>Dan Wang</strong>, Martin McKeown, Z. Jane Wang</div>
-                <div class="publication-description">We propose a contrastive-enhanced domain generalization (DG) framework within a federated learning paradigm to address data privacy and distribution shifts. It utilizes a task-focused instance normalization module alongside a prototype-based contrastive loss to achieve robust classwise alignment across domains, demonstrating high performance in both fully supervised and semisupervised settings.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Transactions on Artificial Intelligence, 2023</span>
-                  <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10192272" target="_blank" rel="noreferrer">PDF</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/icip23-framework.jpg" alt="HeadNerf+ teaser"></div>
-              <div>
-                <div class="publication-title">Learning Disentangled Features for Nerf-Based Face Reconstruction</div>
-                <div class="publication-meta">Peizhi Yan, Rabab Ward, <strong>Dan Wang</strong>, Qiang Tang, Shan Du</div>
-                <div class="publication-description">We propose a fast 3D-aware face reconstruction framework to solve HeadNeRF's speed and geometric limitations. By training a dedicated encoder for direct feature extraction and integrating a lightweight semantic segmentation network with a facial-parts-based loss, the method significantly reduces reconstruction time while improving accuracy.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ICIP 2023</span>
-                  <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10222432" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://peizhiyan.github.io/docs/headnerf+/index.html" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/GRSL22-framework.png" alt="Hyperspectral classification teaser"></div>
-              <div>
-                <div class="publication-title">Cross-Domain Few-Shot Contrastive Learning for Hyperspectral Images Classification</div>
-                <div class="publication-meta">Suhua Zhang, Zhikui Chen, <strong>Dan Wang</strong>, Z. Jane Wang</div>
-                <div class="publication-description">We introduce a few-shot contrastive learning model for hyperspectral image (HSI) classification to overcome the challenges of limited labeled data and high computational costs. By pairing a 3D-CNN backbone with a contrastive learning framework, it mitigates high interclass similarity and large intraclass variance, outperforming state-of-the-art models across five datasets.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Geoscience and Remote Sensing Letters, 2022</span>
-                  <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9970573" target="_blank" rel="noreferrer">PDF</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/TIM22-framework.jpeg" alt="Image fusion teaser"></div>
-              <div>
-                <div class="publication-title">Transformer-Based End-to-End Anatomical and Functional Image Fusion</div>
-                <div class="publication-meta">Jing Zhang, Aiping Liu, <strong>Dan Wang</strong>, Yu Liu, Z. Jane Wang, Xun Chen</div>
-                <div class="publication-description">We propose a contrastive-enhanced domain generalization (DG) framework within a federated learning paradigm to address data privacy and distribution shifts. It utilizes a task-focused instance normalization module alongside a prototype-based contrastive loss to achieve robust classwise alignment across domains, demonstrating high performance in both fully supervised and semisupervised settings.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Transactions on Instrumentation and Measurement, 2022</span>
-                  <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10192272" target="_blank" rel="noreferrer">PDF</a>
-                </div>
-              </div>
-            </article>            
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/flow-evolt.png" alt="EVolT teaser"></div>
-              <div>
-                <div class="publication-title">Multi-View 3D Reconstruction With Transformers</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Zhengxia Zou, Tianyang Shi, Septimiu Salcudean, Z. Jane Wang, Rabab Ward</div>
-                <div class="publication-description">We present a novel Transformer-based framework for multi-view 3D reconstruction that effectively captures long-range dependencies across views, leading to improved reconstruction quality and robustness.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">ICCV 2021</span>
-                  <span class="oral-tag">Oral Presentation</span>
-                  <a href="https://arxiv.org/pdf/2103.12957" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/evolt_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/flow-chain.jpg" alt="CHAIN teaser"></div>
-              <div>
-                <div class="publication-title">Interpreting Bottom-Up Decision-Making of CNNs via Hierarchical Inference</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Rabab Ward, Z. Jane Wang</div>
-                <div class="publication-description">We propose an interpretation scheme that explains CNN decision-making by backwardly decomposing high-level semantic concepts into a hierarchy of lower-level visual concepts across different network layers, mimicking the bottom-up hierarchical logic of human visual recognition.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Transactions on Image Processing, 2021</span>
-                  <a href="https://danalaina.github.io/chain_webpage/static/paper/CHAIN.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/chain_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/fig2-chip.png" alt="CHIP teaser"></div>
-              <div>
-                <div class="publication-title">CHIP: Channel-Wise Disentangled Interpretation of Deep Convolutional Neural Networks</div>
-                <div class="publication-meta">Xinrui Cui*, <strong>Dan Wang*</strong>, Z. Jane Wang</div>
-                <div class="publication-description">We propose a channel-wise disentangled interpretation method that identifies the most influential channels in a CNN for a given prediction and disentangles their contributions to different visual concepts, providing a more detailed and interpretable explanation of the model’s decision-making process.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Transactions on Neural Networks and Learning Systems, 2020</span>
-                  <a href="https://danalaina.github.io/chip_webpage/static/paper/CHIP.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/chip_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/showcase-flowin.jpg" alt="FLOWIN teaser"></div>
-              <div>
-                <div class="publication-title">Feature-Flow Interpretation of Deep Convolutional Neural Networks</div>
-                <div class="publication-meta">Xinrui Cui, <strong>Dan Wang†</strong>, Z. Jane Wang</div>
-                <div class="publication-description">We propose a feature-flow interpretation method that learns the flow of information through a CNN by tracking the activation patterns of features across layers, revealing how different features contribute to the final prediction.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Transactions on Multimedia, 2020</span>
-                  <a href="https://danalaina.github.io/flowin_webpage/static/paper/FLOWIN.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/flowin_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/model0-mint.jpg" alt="MINT teaser"></div>
-              <div>
-                <div class="publication-title">Multi-Scale Interpretation Model for Convolutional Neural Networks: Building Trust Based on Hierarchical Interpretation</div>
-                <div class="publication-meta">Xinrui Cui, <strong>Dan Wang†</strong>, Z. Jane Wang</div>
-                <div class="publication-description">We propose a multi-scale interpretation model that provides hierarchical explanations of CNN predictions by interpreting the model’s decision-making process at multiple levels of abstraction.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Transactions on Multimedia, 2019</span>
-                  <a href="https://danalaina.github.io/mint_webpage/static/paper/MINT.pdf" target="_blank" rel="noreferrer">PDF</a>
-                  <a href="https://danalaina.github.io/mint_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/fig-SPaUnM.png" alt="FLOWIN teaser"></div>
-              <div>
-                <div class="publication-title">Robust Sparse Unmixing for Hyperspectral Imagery</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Zhenwei Shi, Xinrui Cui</div>
-                <div class="publication-description">We propose a robust sparse unmixing method for hyperspectral imagery that incorporates spatial information and a novel regularization term to improve the accuracy and robustness of unmixing results.</div>
-                <div class="publication-note">
-                  <span class="venue-tag">IEEE Transactions on Geoscience & Remote Sensing, 2018</span>
-                  <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8082740" target="_blank" rel="noreferrer">PDF</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/flow-SLSeg.jpeg" alt="Sea-land segmentation teaser"></div>
-              <div>
-                <div class="publication-title">Multi-feature Sea-land Segmentation based on Pixel-wise Learning for Optical Remote-sensing Imagery</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Fengying Xie, Zhiguo Jiang, Zhenwei Shi</div>
-                <div class="publication-note">
-                  <span class="venue-tag">International Journal of Remote Sensing, 2017</span>
-                  <a href="https://www.tandfonline.com/doi/full/10.1080/01431161.2017.1317938" target="_blank" rel="noreferrer">PDF</a>
-                </div>
-              </div>
-            </article>
-            
-            <article class="publication">
-              <div class="teaser-box"><img src="images/publication_preview/IGARSS16-abundancemap.jpeg" alt="IGARSS teaser"></div>
-              <div>
-                <div class="publication-title">Collaborative sparse unmixing of hyperspectral data using L2,P norm</div>
-                <div class="publication-meta"><strong>Dan Wang</strong>, Zhenwei Shi, Wei Tang</div>
-                <div class="publication-note">
-                  <span class="venue-tag">International Geoscience and Remote Sensing Symposium 2016</span>
-                  <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7730820" target="_blank" rel="noreferrer">PDF</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- <div class="pub-view hidden" data-pub-view="topic">
-          <div class="topic-group">
-            <h3>World Models / Physics-Grounded Dynamics</h3>
-            <div class="publication-list">
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/teaser-physconvex.png" alt="PhysConvex teaser"></div>
-                <div>
-                  <div class="publication-title">PhysConvex: Physics-Informed 3D Dynamic Convex Radiance Fields for Reconstruction and Simulation</div>
-                  <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Serge Belongie, Ravi Ramamoorthi</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">arXiv 2026</span>
-                    <a href="https://arxiv.org/pdf/2602.18886" target="_blank" rel="noreferrer">PDF</a>
-                    <a href="https://danalaina.github.io/physconvex_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/teaser-YXLiu.png" alt="Evolution Flow teaser"></div>
-                <div>
-                  <div class="publication-title">Interpretable Concept Evolution Flow in Diffusion Models</div>
-                  <div class="publication-meta">Yuxuan Liu, <strong>Dan Wang</strong>, Xinrui Cui</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">Coming soon, 2026</span>
-                    <a href="https://xrcui.github.io/EvolutionFlow_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="topic-group">
-            <h3>Scene Analysis / Reconstruction</h3>
-            <div class="publication-list">
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/flow-evolt.png" alt="EVolT teaser"></div>
-                <div>
-                  <div class="publication-title">Multi-View 3D Reconstruction With Transformers</div>
-                  <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Zhengxia Zou, Tianyang Shi, Septimiu Salcudean, Z. Jane Wang, Rabab Ward</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">ICCV 2021</span>
-                    <span class="oral-tag">Oral Presentation</span>
-                    <a href="https://arxiv.org/pdf/2103.12957" target="_blank" rel="noreferrer">PDF</a>
-                    <a href="https://danalaina.github.io/evolt_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/teaser-SR.png" alt="SR teaser"></div>
-                <div>
-                  <div class="publication-title">Revisiting the Perception-Distortion Trade-off with Spatial-Semantic Guided Super-Resolution</div>
-                  <div class="publication-meta"><strong>Dan Wang</strong>, Haiyan Sun, Shan Du, Z. Jane Wang, Zhaochong An, Serge Belongie, Xinrui Cui*</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">arXiv 2026</span>
-                    <a href="https://arxiv.org/pdf/2603.14112" target="_blank" rel="noreferrer">PDF</a>
-                    <a href="https://hssmac.github.io/SpaSemSR_web/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/flow-innerf.png" alt="InNeRF teaser"></div>
-                <div>
-                  <div class="publication-title">InNeRF: Learning Interpretable Radiance Fields for Generalizable 3D Scene Representation and Rendering</div>
-                  <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">ACM Multimedia 2024</span>
-                    <a href="https://danalaina.github.io/InNeRF_webpage/static/paper/InNeRF.pdf" target="_blank" rel="noreferrer">PDF</a>
-                    <a href="https://danalaina.github.io/InNeRF_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="topic-group">
-            <h3>Explainable AI</h3>
-            <div class="publication-list">
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/flow-chain.jpg" alt="CHAIN teaser"></div>
-                <div>
-                  <div class="publication-title">Interpreting Bottom-Up Decision-Making of CNNs via Hierarchical Inference</div>
-                  <div class="publication-meta"><strong>Dan Wang</strong>, Xinrui Cui, Xun Chen, Rabab Ward, Z. Jane Wang</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">IEEE TIP 2021</span>
-                    <a href="https://danalaina.github.io/chain_webpage/static/paper/CHAIN.pdf" target="_blank" rel="noreferrer">PDF</a>
-                    <a href="https://danalaina.github.io/chain_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/fig2-chip.png" alt="CHIP teaser"></div>
-                <div>
-                  <div class="publication-title">CHIP: Channel-Wise Disentangled Interpretation of Deep Convolutional Neural Networks</div>
-                  <div class="publication-meta">Xinrui Cui, <strong>Dan Wang</strong>, Z. Jane Wang</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">IEEE TNNLS 2020</span>
-                    <a href="https://danalaina.github.io/chip_webpage/static/paper/CHIP.pdf" target="_blank" rel="noreferrer">PDF</a>
-                    <a href="https://danalaina.github.io/chip_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-              <article class="publication">
-                <div class="teaser-box"><img src="images/publication_preview/showcase-flowin.jpg" alt="FLOWIN teaser"></div>
-                <div>
-                  <div class="publication-title">Feature-Flow Interpretation of Deep Convolutional Neural Networks</div>
-                  <div class="publication-meta">Xinrui Cui, <strong>Dan Wang</strong>, Z. Jane Wang</div>
-                  <div class="publication-note">
-                    <span class="venue-tag">IEEE TMM 2020</span>
-                    <a href="https://danalaina.github.io/flowin_webpage/static/paper/FLOWIN.pdf" target="_blank" rel="noreferrer">PDF</a>
-                    <a href="https://danalaina.github.io/flowin_webpage/" target="_blank" rel="noreferrer">Project Page</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div> -->
-      </section>
-
-      <section class="reveal">
+      <section class="section" id="contact">
         <h2>Contact</h2>
-        <p style="font-family: 'Lora', Georgia, serif; font-size: 1.05rem; color: #2d3139;">
-          I welcome research collaborations and academic conversations related to computer vision, graphics,
-          machine learning, neural rendering, and interpretable AI. For research inquiries, please reach out through my academic profile or social links above.
-        </p>
+        <p>I welcome research collaborations and academic conversations related to computer vision, graphics, machine learning, neural rendering, and interpretable AI. For research inquiries, please <a href="mailto:dan.wang.ubc@gmail.com">email me</a>.</p>
       </section>
     </main>
-
-    <script>
-      const revealItems = document.querySelectorAll(".reveal");
-      const navLinks = document.querySelectorAll(".nav-links a");
-      const sections = [...navLinks].map((link) =>
-        document.querySelector(link.getAttribute("href"))
-      );
-      const viewButtons = document.querySelectorAll("[data-view]");
-      const pubViews = document.querySelectorAll("[data-pub-view]");
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.05 }
-      );
-
-      revealItems.forEach((item) => observer.observe(item));
-
-      const syncNav = () => {
-        const offset = window.scrollY + 120;
-        sections.forEach((section, index) => {
-          if (!section) return;
-          const active =
-            offset >= section.offsetTop &&
-            offset < section.offsetTop + section.offsetHeight;
-          navLinks[index].classList.toggle("active", active);
-        });
-      };
-
-      syncNav();
-      window.addEventListener("scroll", syncNav, { passive: true });
-
-      viewButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const target = button.dataset.view;
-          viewButtons.forEach((item) =>
-            item.classList.toggle("active", item === button)
-          );
-          pubViews.forEach((view) =>
-            view.classList.toggle("hidden", view.dataset.pubView !== target)
-          );
-        });
-      });
-    </script>
   </body>
 </html>
